@@ -8,6 +8,7 @@ export const ART_MANIFEST = {
   'bubbles-space': { width: 201, height: 267 },
   'bubbles-mail': { width: 211, height: 267 },
   'web-have-sounds': { width: 178, height: 267 },
+  'farmland': { width: 200, height: 267 },
   'studio-interface': { width: 150, height: 267 },
   'studio-systems': { width: 150, height: 267 },
   'studio-identity': { width: 267, height: 267 },

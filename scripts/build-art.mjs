@@ -44,6 +44,7 @@ const ART = [
   { name: 'bubbles-space', mode: 'light', cell: 3 },
   { name: 'bubbles-mail', mode: 'light', cell: 3 },
   { name: 'web-have-sounds', mode: 'light', cell: 3 },
+  { name: 'farmland', mode: 'light', cell: 3 },
   // Studio panels sit on lavender, so they print in ink.
   { name: 'studio-interface', mode: 'dark', cell: 3 },
   { name: 'studio-systems', mode: 'dark', cell: 3 },
