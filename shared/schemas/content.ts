@@ -33,6 +33,12 @@ export const productFrontmatterSchema = z.object({
     .optional(),
   /** Install command for libraries, shown as a copyable snippet. */
   install: z.string().optional(),
+  /**
+   * Temporarily off the site: left out of every list, its page 404s, posts
+   * about it are hidden and links to it render as plain text. Flip back to
+   * bring it all back.
+   */
+  hidden: z.boolean().default(false),
 })
 
 export const postFrontmatterSchema = z.object({
@@ -43,6 +49,8 @@ export const postFrontmatterSchema = z.object({
   author: z.string().default('taohq'),
   /** Slug of a related product, if the post is about one. */
   product: z.string().optional(),
+  /** Temporarily off the site. A post about a hidden product is hidden too. */
+  hidden: z.boolean().default(false),
 })
 
 export type ProductFrontmatter = z.infer<typeof productFrontmatterSchema>

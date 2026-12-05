@@ -1,6 +1,6 @@
 # taohq: full context
 
-> taohq is an independent software studio based in India that makes calm, durable apps for everyday life: Fold, Bottles and the Bubbles family. It also builds products for clients through its studio, and shares some of its tools with the community as open source.
+> taohq is an independent software studio based in India that makes calm, durable apps for everyday life: Fold and Bottles. It also builds products for clients through its studio, and shares some of its tools with the community as open source.
 
 - Website: https://taohq.org
 - Tagline: Software, crafted with care.
@@ -39,20 +39,18 @@ A free, open-source (MIT) hand-drawn whiteboard for your app: shapes (rectangle,
 - GitHub: https://github.com/TheAlphaOnes/opendraw
 - npm: https://www.npmjs.com/package/@opendrawjs/nuxt
 
-### Bubbles.space
-A personal AI workspace OS where Bubbles, your AI assistant, lives and works alongside you. Part of the Bubbles family of AI-agent-first apps. In development.
-- Page: https://taohq.org/products/bubbles-space
-
-### Bubbles.mail
-An intelligent mail client from the Bubbles family that turns a raw inbox into an information report: what needs attention, what can wait, what to delegate. In development.
-- Page: https://taohq.org/products/bubbles-mail
-
 ### web-have-sounds (open source)
 A zero-dependency JavaScript library that generates UI sound effects (click, pop, toggle, tick, drop, success, error, warning, startup) with the Web Audio API, with no audio files and no network requests. Nine "feels" (soft, aero, arcade, organic, glass, industrial, minimal, retro, crisp).
 - Install: npm i @thenormvg/web-have-sounds
 - Page: https://taohq.org/products/web-have-sounds
 - GitHub: https://github.com/NormVg/web-have-sound
 - npm: https://www.npmjs.com/package/@thenormvg/web-have-sounds
+
+### Farmland (open source)
+A free, open-source cozy pixel-art open world that runs in the browser, with no download and no account. Thirty-five regions and 107 landmarks, twenty-six quests, fishing, cooking, farming, riding, a companion cat called Willow, light sword combat in the wilds (villages are always safe), and an autopilot that plays on when you go idle. Built without a game engine on Nuxt and TypeScript: every sprite is painted by code and every sound is synthesised live.
+- Page: https://taohq.org/products/farmland
+- Play: https://farmland.taohq.org
+- GitHub: https://github.com/NormVg/farmland
 
 ## Studio
 
@@ -73,7 +71,7 @@ No open roles right now. People who want to work with taohq someday can send a s
 
 ## Writing
 
-Essays and notes at https://taohq.org/writing, including the opendraw series ("Introducing opendraw", "Why We Built opendraw", "How We Built opendraw", "How to Use opendraw", "Inside the opendraw Engine"), the product essays ("Why UI Sound Matters", "Why Journaling Apps Fail", "The Case Against Feeds", "What a Workspace OS Actually Means", "Email as an Information Report"), the industry notes ("Docker for AI Agents: What Works, What Doesn't", "The Rebrand Docker Had to Make", "The New Docker Runs on Trust") and the earlier notes ("Introducing Bubbles", "The Future of AI Is Proactive", "The Lifestyle We're Building Toward", "We Shipped web-have-sounds").
+Essays and notes at https://taohq.org/writing, including the opendraw series ("Introducing opendraw", "Why We Built opendraw", "How We Built opendraw", "How to Use opendraw", "Inside the opendraw Engine"), the product essays ("Why UI Sound Matters", "Why Journaling Apps Fail", "The Case Against Feeds", "A Game With No Image Files", "Growing a World Without Losing Anyone's Save"), the Farmland launch ("Introducing Farmland"), the industry notes ("Docker for AI Agents: What Works, What Doesn't", "The Rebrand Docker Had to Make", "The New Docker Runs on Trust") and the earlier notes ("The Future of AI Is Proactive", "The Lifestyle We're Building Toward", "We Shipped web-have-sounds").
 
 ## Legal
 

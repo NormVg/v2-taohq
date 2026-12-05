@@ -9,6 +9,8 @@ art: "bubbles-space"
 artAlt: "A small figure sitting under a blossoming tree beneath a full moon"
 platforms: []
 facts: ["Part of the Bubbles family", "AI-agent first"]
+# Temporarily off the site. Remove this line to bring it back.
+hidden: true
 ---
 
 **We are building a personal AI workspace OS for people who want to stop managing tools and start actually thinking — a space where Bubbles, your AI assistant, lives and works alongside you.**

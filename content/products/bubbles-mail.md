@@ -9,6 +9,8 @@ art: "bubbles-mail"
 artAlt: "A skull crowned with blossoms, pierced by an arrow"
 platforms: ["macOS"]
 facts: ["Part of the Bubbles family", "Native macOS"]
+# Temporarily off the site. Remove this line to bring it back.
+hidden: true
 ---
 
 **We are building an intelligent mail client for people drowning in their own inboxes — one that takes the raw chaos of email and turns it into something you can actually act on.**
