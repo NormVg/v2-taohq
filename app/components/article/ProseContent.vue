@@ -26,8 +26,34 @@ defineProps<{ html: string }>()
 }
 
 /* Flow spacing between sibling blocks. */
-.prose :deep(:is(p, ul, ol, pre, blockquote, hr, table) + :is(p, ul, ol, pre, blockquote, hr, table)) {
+.prose :deep(:is(p, ul, ol, pre, blockquote, hr, table, figure) + :is(p, ul, ol, pre, blockquote, hr, table, figure)) {
   margin-top: var(--space-6);
+}
+
+.prose :deep(figure) {
+  margin-block: var(--space-8);
+}
+
+.prose :deep(figure img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+.prose :deep(figcaption) {
+  margin-top: var(--space-3);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-ui);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.prose :deep(img) {
+  max-width: 100%;
+  height: auto;
 }
 
 .prose :deep(h2) {
