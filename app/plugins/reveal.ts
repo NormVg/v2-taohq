@@ -20,9 +20,9 @@ function getObserver(): IntersectionObserver {
         observer?.unobserve(entry.target)
       }
     },
-    // No negative bottom margin: content pinned to the very bottom of a short
-    // page (like the footer) must still reveal without any scrolling.
-    { threshold: 0.1 },
+    // Any intersection reveals the group. A ratio threshold would never fire
+    // for a tall article column (taller than ten viewports), leaving it hidden.
+    { threshold: 0 },
   )
   return observer
 }
