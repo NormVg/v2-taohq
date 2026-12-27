@@ -55,7 +55,7 @@ useSchemaOrg([
 
 @media (min-width: 900px) {
   .dossier {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: var(--space-16);
   }
 }

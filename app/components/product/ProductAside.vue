@@ -24,6 +24,7 @@ const meta = computed(() => productMeta(props.product))
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+  min-width: 0;
 }
 
 .aside__title {
