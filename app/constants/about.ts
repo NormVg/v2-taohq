@@ -54,7 +54,7 @@ export const TEAM: TeamMember[] = [
   {
     name: 'Vishnu',
     role: 'Founder',
-    bio: 'Designs and builds everything at taohq, from Fold and Bottles to opendraw, hop and Farmland. Cares about fast, reliable, intentionally designed software.',
+    bio: 'Designs and builds everything at taohq, from Fold and Bottles to opendraw, hop, KrakenCode and Farmland. Cares about fast, reliable, intentionally designed software.',
     photo: 'team-vishnu',
     photoAlt: 'Portrait of Vishnu',
     links: [

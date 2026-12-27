@@ -10,6 +10,7 @@ export const ART_MANIFEST = {
   'web-have-sounds': { width: 178, height: 267 },
   'farmland': { width: 200, height: 267 },
   'hop': { width: 213, height: 267 },
+  'kraken': { width: 213, height: 267 },
   'studio-interface': { width: 150, height: 267 },
   'studio-systems': { width: 150, height: 267 },
   'studio-identity': { width: 267, height: 267 },
