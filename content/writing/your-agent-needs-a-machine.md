@@ -44,11 +44,6 @@ What none of them gives you is a small, boring layer between a harness and a mac
 
 That layer is [hop](/products/hop).
 
-<figure>
-  <img src="/images/hop/architecture.svg" alt="Your computer runs the harness, agent and hop client. The client talks over SSH or TLS 1.3 to a gate on the machine. The gate starts a keeper per session, which runs a command inside a sandbox and reaches the model through a proxy." width="1200" height="660" loading="lazy">
-  <figcaption>One binary on each side: a client on your computer, a gate and a keeper on the machine.</figcaption>
-</figure>
-
 ## A gate, a keeper, and no cloud in the middle
 
 hop is one Go binary. It runs on your computer and on the machine you want to use. The two pair once with a short-lived code: a connection is established, keys are pinned, and after that they talk directly — through the SSH server you already run, or over TLS 1.3 if you would rather not expose one. There is no account, no relay, no server of ours and no telemetry. The only thing that ever contacts the internet is the installer and the updater fetching a release from GitHub.
@@ -58,11 +53,6 @@ The architecture is deliberately unexciting. On the machine, a **gate** starts f
 That keeper is what makes the durability real. Output is written before it is sent. When the client comes back, it says where it last was, and the keeper sends the rest. Input has positions too, so a harness sees one unbroken process instead of a corpse and a retry. A job keeps running until it is done; an attached session stays alive on the machine without a client, waiting for you or another computer to pick it up. When the machine itself reboots, the session is marked lost, because the process really is gone. hop does not pretend otherwise.
 
 And because all of that lives behind a small protocol, it plugs into the tools people already use. There is an MCP server and an agent skill, so Claude Code, Codex, Cursor and the rest can call it. There is `hop exec`, which makes a remote program behave like a local one, so a harness does not need to know it is remote at all. There is a `hop://` git remote, a real terminal that survives closing the window, port forwarding, and SDKs for TypeScript, Go and Rust. Our own harness, KrakenCode, is one of the things this was built for.
-
-<figure>
-  <img src="/images/hop/terminal.svg" alt="A terminal session: hop add pairs a server, hop run runs the tests there, hop agent hands Claude a task on a branch, and hop fetch --apply brings the branch back into the local files." width="1200" height="560" loading="lazy">
-  <figcaption>Pair once, run a command, hand an agent a task, and bring its branch back.</figcaption>
-</figure>
 
 ## The machine decides
 
@@ -74,11 +64,6 @@ That is not a small detail of implementation. Most agent security today is a neg
 - **`sandbox`** on a machine with other things on it: change one shared folder, reach only the hosts you named, read only the programs you allowed.
 - **`host`** on your own computer: the same sandbox, with single commands outside it approved by you.
 - **`read-only`**: look, and read the shared folder.
-
-<figure>
-  <img src="/images/hop/modes.svg" alt="A comparison of full, sandbox, host and read-only modes: what each may change, which hosts it can reach, whether it asks the owner first, and what each is good for." width="1200" height="420" loading="lazy">
-  <figcaption>Four modes, decided on the machine and enforced there.</figcaption>
-</figure>
 
 The sandbox is bubblewrap on Linux and Seatbelt on macOS, with hop checking that the walls actually hold on the version of the system it is running on. Network access is by hostname through a proxy that checks the address behind the name, so an allowed name cannot quietly lead to your home network. The key for the model never enters the sandbox: the agent gets a token, and hop swaps it outside, only for the address of the model and only for the requests the agent needs. Approvals are scoped to one command, these arguments, this folder and ten minutes. Every session is logged. Revoking a computer takes its access away and stops what it is running.
 
