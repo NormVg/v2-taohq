@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title desc">
+  <title id="title">How hop connects a coding agent to a machine</title>
+  <desc id="desc">Your computer runs the harness, agent and hop client. The client talks over SSH or TLS 1.3 to a gate on the machine. The gate starts a keeper per session, which runs a command inside a sandbox and reaches the model through a proxy.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#ece8f3" fill-opacity="0.07"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#c4b5e3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#8d86a0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace; }
+      .label { font-size: 11px; letter-spacing: 2px; fill: #8d86a0; text-transform: uppercase; }
+      .title { font-size: 17px; font-weight: 600; fill: #ece8f3; }
+      .sub { font-size: 12px; fill: #a9a3b8; }
+      .tiny { font-size: 11px; fill: #8d86a0; }
+      .box { fill: #201e25; stroke: #2d2a33; stroke-width: 1.2; }
+      .box-accent { fill: #201e25; stroke: #c4b5e3; stroke-opacity: 0.55; stroke-width: 1.2; }
+      .box-inner { fill: #2d2a33; stroke: #3a3642; stroke-width: 1; }
+      .wire { fill: none; stroke: #c4b5e3; stroke-opacity: 0.75; stroke-width: 1.4; }
+      .wire-dash { fill: none; stroke: #8d86a0; stroke-width: 1.3; stroke-dasharray: 4 6; }
+      .wire-muted { fill: none; stroke: #8d86a0; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="658" rx="12" fill="#0f0f10" stroke="#ece8f3" stroke-opacity="0.12"/>
+  <rect x="1" y="1" width="1198" height="658" rx="12" fill="url(#dots)"/>
+
+  <!-- Column labels -->
+  <text class="mono label" x="48" y="52">Your computer</text>
+  <text class="mono label" x="820" y="52">The machine</text>
+
+  <!-- Connection label -->
+  <g transform="translate(542 38)">
+    <rect x="0" y="4" width="11" height="9" rx="1.5" fill="none" stroke="#c4b5e3" stroke-width="1.3"/>
+    <path d="M2.5 4 V2.5 a3 3 0 0 1 6 0 V4" fill="none" stroke="#c4b5e3" stroke-width="1.3"/>
+  </g>
+  <text class="mono label" x="560" y="52" fill="#c4b5e3">SSH or TLS 1.3</text>
+
+  <!-- Left column: your computer -->
+  <rect class="box" x="48" y="76" width="300" height="72" rx="8"/>
+  <text class="mono title" x="68" y="106">harness / agent</text>
+  <text class="mono sub" x="68" y="128">Claude Code · Codex · KrakenCode</text>
+
+  <rect class="box-accent" x="48" y="188" width="300" height="84" rx="8"/>
+  <text class="mono title" x="68" y="218">hop client</text>
+  <text class="mono sub" x="68" y="240">MCP · CLI · SDK · git · exec</text>
+
+  <rect class="box" x="48" y="312" width="300" height="72" rx="8"/>
+  <text class="mono title" x="68" y="342">you</text>
+  <text class="mono sub" x="68" y="364">hop run · hop logs · hop approve</text>
+
+  <line class="wire" x1="198" y1="148" x2="198" y2="180" marker-end="url(#arrow)"/>
+  <line class="wire" x1="198" y1="312" x2="198" y2="280" marker-end="url(#arrow)"/>
+
+  <!-- Connection -->
+  <line class="wire-dash" x1="600" y1="76" x2="600" y2="600"/>
+  <line class="wire" x1="348" y1="220" x2="812" y2="220" marker-end="url(#arrow)"/>
+  <rect x="548" y="204" width="72" height="18" fill="#0f0f10"/>
+  <text class="mono label" x="584" y="218" text-anchor="middle" fill="#c4b5e3">request</text>
+
+  <polyline class="wire" points="820,340 600,340 600,250 356,250" marker-end="url(#arrow)"/>
+  <rect x="700" y="324" width="64" height="18" fill="#0f0f10"/>
+  <text class="mono label" x="732" y="338" text-anchor="middle" fill="#c4b5e3">output</text>
+
+  <!-- Right column: the machine -->
+  <rect class="box-accent" x="820" y="188" width="340" height="84" rx="8"/>
+  <text class="mono title" x="840" y="216">gate</text>
+  <text class="mono sub" x="840" y="238">checks peer, grant, approval</text>
+  <text class="mono sub" x="840" y="256">writes the log</text>
+
+  <rect class="box-accent" x="820" y="312" width="340" height="84" rx="8"/>
+  <text class="mono title" x="840" y="340">keeper</text>
+  <text class="mono sub" x="840" y="362">one per session</text>
+  <text class="mono sub" x="840" y="380">owns the process and its output</text>
+
+  <rect class="box" x="820" y="436" width="150" height="168" rx="8"/>
+  <text class="mono title" x="836" y="462">sandbox</text>
+  <text class="mono sub" x="836" y="482">bubblewrap</text>
+  <text class="mono sub" x="836" y="498">Seatbelt</text>
+
+  <rect class="box-inner" x="836" y="520" width="118" height="64" rx="6"/>
+  <text class="mono title" x="850" y="546" font-size="14">command</text>
+  <text class="mono sub" x="850" y="566" font-size="11">tests · builds</text>
+
+  <rect class="box" x="1002" y="436" width="158" height="72" rx="8"/>
+  <text class="mono title" x="1020" y="462">proxy</text>
+  <text class="mono sub" x="1020" y="482">the only way out</text>
+
+  <rect class="box" x="1002" y="540" width="158" height="64" rx="8"/>
+  <text class="mono title" x="1020" y="566" font-size="14">model · hosts</text>
+  <text class="mono sub" x="1020" y="586" font-size="11">key stays outside</text>
+
+  <line class="wire" x1="990" y1="272" x2="990" y2="304" marker-end="url(#arrow)"/>
+  <line class="wire" x1="895" y1="396" x2="895" y2="428" marker-end="url(#arrow)"/>
+  <line class="wire" x1="1081" y1="396" x2="1081" y2="428" marker-end="url(#arrow)"/>
+  <line class="wire-dash" x1="1081" y1="508" x2="1081" y2="532" marker-end="url(#arrow-muted)"/>
+
+  <text class="mono tiny" x="1081" y="628" text-anchor="middle">outside the sandbox</text>
+
+  <!-- Footer note -->
+  <text class="mono label" x="600" y="630" text-anchor="middle">pinned keys · no account · no relay · no server of ours</text>
+</svg>

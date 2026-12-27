@@ -25,6 +25,11 @@ Your agent stays where you already run it — Claude Code, Codex, or a harness o
 - **The machine sets the trust.** Choose `full` on a server or container that exists for agents, `sandbox` on a machine with other things on it, `host` to approve commands outside the sandbox one at a time, or `read-only` to only look. Every request is checked on the machine, and every session is logged.
 - **Fits the tools you have.** One binary, an MCP server, an agent skill, a command line, a `hop://` git remote, remote processes over stdio for harnesses, and SDKs for TypeScript, Go and Rust.
 
+<figure>
+  <img src="/images/hop/architecture.svg" alt="Your computer runs the harness, agent and hop client. The client talks over SSH or TLS 1.3 to a gate on the machine. The gate starts a keeper per session, which runs a command inside a sandbox and reaches the model through a proxy." width="1200" height="660" loading="lazy">
+  <figcaption>Your computer talks to a gate on the machine; a keeper runs each session.</figcaption>
+</figure>
+
 ## A quick start
 
 Install hop on your computer:
@@ -49,6 +54,11 @@ hop fetch --apply
 ```
 
 `hop run` waits for a command, `hop start` leaves it in the background, `hop agent` hands Claude Code or Codex a task on a branch of its own, and `hop fetch` brings the work back as a branch or into your files. `hop exec` makes a remote program behave like a local process, so a harness can start agents on a server as it does at home.
+
+<figure>
+  <img src="/images/hop/terminal.svg" alt="A terminal session: hop add pairs a server, hop run runs the tests there, hop agent hands Claude a task on a branch, and hop fetch --apply brings the branch back into the local files." width="1200" height="560" loading="lazy">
+  <figcaption>The whole loop from one terminal.</figcaption>
+</figure>
 
 ## Access is decided on the machine
 
