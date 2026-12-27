@@ -6,7 +6,7 @@ status: "live"
 kind: "app"
 order: 9
 art: "kraken"
-artAlt: "A kraken wrapped around a window with a chat bubble and a small diagram, with sparkles around it"
+artAlt: "The KrakenCode mark: a kraken with curling tentacles, dithered in lavender"
 platforms: ["macOS", "Windows", "Linux"]
 facts: ["Source-available", "Tauri 2 · Rust · Vue", "Claude, Codex and ACP agents"]
 links:
