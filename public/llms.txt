@@ -10,6 +10,7 @@ taohq (taohq.org) is operated by TheAlphaOnes, India.
 - [opendraw](https://taohq.org/products/opendraw): Free, open-source hand-drawn whiteboard for your app. Shapes, arrows, text and sticky notes as one component for Vue, Nuxt, React and Svelte. Live at https://opendraw.taohq.org
 - [web-have-sounds](https://taohq.org/products/web-have-sounds): Zero-dependency JavaScript library for UI sound effects generated with the Web Audio API. Open source: https://github.com/NormVg/web-have-sound
 - [Farmland](https://taohq.org/products/farmland): A free, open-source cozy pixel-art open world you play in the browser. No download, no account. Play at https://farmland.taohq.org, source: https://github.com/NormVg/farmland
+- [hop](https://taohq.org/products/hop): Open-source tool that connects Claude Code, Codex or your own harness to any server, container or computer you own. Pair once, set trust on the machine, and let work carry on when the connection drops. Apache-2.0: https://github.com/TheAlphaOnes/hop
 
 ## Pages
 - [Studio](https://taohq.org/studio): Client work: product design, full-stack apps, brand identity.

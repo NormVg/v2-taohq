@@ -52,6 +52,13 @@ A free, open-source cozy pixel-art open world that runs in the browser, with no 
 - Play: https://farmland.taohq.org
 - GitHub: https://github.com/NormVg/farmland
 
+### hop (open source)
+An open-source (Apache-2.0) tool that gives coding agents a server to work on. Connect Claude Code, Codex or your own harness to any server, container or computer you own: pair once with a short-lived code, no account and no cloud. Work runs in sessions kept alive on the machine by a keeper, so commands, agents and terminals continue when the connection drops and resume output without losing a byte. The machine decides trust: modes full (servers and containers), sandbox (one shared folder, allowed hosts by name, bubblewrap on Linux or Seatbelt on macOS), host (sandbox plus one-command approvals) and read-only; every request is checked on the machine, logged, and revocable. One binary connecting over SSH or TLS 1.3, with MCP server, agent skill, CLI, hop:// git remote, remote processes via hop exec, port forwarding and SDKs for TypeScript, Go and Rust. The protocol is published with a JSON schema and a conformance kit.
+- Install: curl -fsSL https://raw.githubusercontent.com/TheAlphaOnes/hop/master/install.sh | sh
+- Page: https://taohq.org/products/hop
+- GitHub: https://github.com/TheAlphaOnes/hop
+- Related essay: https://taohq.org/writing/your-agent-needs-a-machine
+
 ## Studio
 
 taohq builds for clients: interface and experience design, full-stack web apps and APIs, automation and tooling, trading tools, landing pages, and brand identity. Start a project: taohq.org@gmail.com (subject "New project") or https://taohq.org/studio.
