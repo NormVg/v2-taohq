@@ -4,7 +4,7 @@ tagline: "Journaling, but cool."
 description: "The journaling app for Gen Z. Photos, voice notes and quick thoughts, captured with a tap, a hold, or a swipe."
 status: "waitlist"
 kind: "app"
-order: 1
+order: 9
 art: "fold"
 artAlt: "A skeleton reading a book in a field of roses"
 platforms: ["iOS", "Android"]

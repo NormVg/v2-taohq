@@ -4,7 +4,7 @@ tagline: "Build software that you know and trust."
 description: "One harness to design your system, let agents build it, and stay in control all the way. Claude, Codex and any ACP agent in one window, with drawings, changes, worktrees and a terminal on Ghostty's engine."
 status: "live"
 kind: "app"
-order: 9
+order: 1
 art: "kraken"
 artAlt: "The KrakenCode mark: a kraken with curling tentacles, dithered in lavender"
 platforms: ["macOS", "Windows", "Linux"]
