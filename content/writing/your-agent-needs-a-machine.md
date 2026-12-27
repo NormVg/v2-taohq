@@ -96,7 +96,7 @@ None of that is a disclaimer buried in a README. It is a [page of its own](https
 
 MCP standardised how agents reach tools. SSH standardised how computers reach each other. The part in the middle — what an agent may do on a machine, and work that survives a dropped connection — had no common language.
 
-hop is Apache-2.0, and the protocol between a client and a gate is [published](https://github.com/TheAlphaOnes/hop/blob/master/spec/README.md) with a JSON schema, a conformance kit, and two small example gates in Python and JavaScript. JavaScript and Go SDKs and Rust client already speak the same wire format. If another harness wants to control machines without depending on hop's client, or someone wants to write a gate for a different sandbox, they can. A protocol between your harness and your hardware should not be a single vendor's moat.
+hop is Apache-2.0, and the protocol between a client and a gate is [published](https://github.com/TheAlphaOnes/hop/blob/master/spec/README.md) with a JSON schema, a conformance kit, and two small example gates in Python and JavaScript. TypeScript, Go and Rust SDKs already speak the same wire format. If another harness wants to control machines without depending on hop's client, or someone wants to write a gate for a different sandbox, they can. A protocol between your harness and your hardware should not be a single vendor's moat.
 
 That is especially true for infrastructure. If an agent can run your builds and reach your servers, the layer that decides how is not a feature you want to re-learn every time you change tools. It should be inspectable, replaceable, and small enough to read on a quiet afternoon.
 

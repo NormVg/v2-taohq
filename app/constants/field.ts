@@ -26,6 +26,8 @@ export const FIELD_SLOTS: FieldSlot[] = [
   { x: 60, y: 80, size: 'clamp(120px, 11vw, 180px)', depth: 0.4, drift: 8, tag: 'right' },
   { x: 11, y: 26, size: 'clamp(120px, 11vw, 190px)', depth: 0.35, drift: 10, tag: 'right' },
   { x: 50, y: 24, size: 'clamp(110px, 10vw, 170px)', depth: 0.5, drift: 12, tag: 'right' },
+  { x: 14, y: 68, size: 'clamp(110px, 10vw, 170px)', depth: 0.45, drift: 13, tag: 'right' },
+  { x: 93, y: 45, size: 'clamp(100px, 9vw, 150px)', depth: 0.6, drift: 14, tag: 'left' },
 ]
 
 /** Where the moon-glow rests when nothing is hovered. */

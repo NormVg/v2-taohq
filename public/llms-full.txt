@@ -57,7 +57,9 @@ An open-source (Apache-2.0) tool that gives coding agents a server to work on. C
 - Install: curl -fsSL https://raw.githubusercontent.com/TheAlphaOnes/hop/master/install.sh | sh
 - Page: https://taohq.org/products/hop
 - GitHub: https://github.com/TheAlphaOnes/hop
+- TypeScript SDK: https://www.npmjs.com/package/hop-machines
 - Related essay: https://taohq.org/writing/your-agent-needs-a-machine
+- Technical deep-dive: https://taohq.org/writing/inside-hop
 
 ## Studio
 
@@ -78,7 +80,7 @@ No open roles right now. People who want to work with taohq someday can send a s
 
 ## Writing
 
-Essays and notes at https://taohq.org/writing, including the opendraw series ("Introducing opendraw", "Why We Built opendraw", "How We Built opendraw", "How to Use opendraw", "Inside the opendraw Engine"), the product essays ("Why UI Sound Matters", "Why Journaling Apps Fail", "The Case Against Feeds", "A Game With No Image Files", "Growing a World Without Losing Anyone's Save"), the Farmland launch ("Introducing Farmland"), the industry notes ("Docker for AI Agents: What Works, What Doesn't", "The Rebrand Docker Had to Make", "The New Docker Runs on Trust", "Your Agent Needs a Machine, Not Another Cloud") and the earlier notes ("The Future of AI Is Proactive", "The Lifestyle We're Building Toward", "We Shipped web-have-sounds").
+Essays and notes at https://taohq.org/writing, including the opendraw series ("Introducing opendraw", "Why We Built opendraw", "How We Built opendraw", "How to Use opendraw", "Inside the opendraw Engine"), the product essays ("Why UI Sound Matters", "Why Journaling Apps Fail", "The Case Against Feeds", "A Game With No Image Files", "Growing a World Without Losing Anyone's Save"), the Farmland launch ("Introducing Farmland"), the hop essays ("Your Agent Needs a Machine, Not Another Cloud", "Inside hop: A Gate, a Keeper, and a Protocol"), the industry notes ("Docker for AI Agents: What Works, What Doesn't", "The Rebrand Docker Had to Make", "The New Docker Runs on Trust") and the earlier notes ("The Future of AI Is Proactive", "The Lifestyle We're Building Toward", "We Shipped web-have-sounds").
 
 ## Legal
 

@@ -11,6 +11,7 @@ platforms: ["Linux", "macOS", "Windows", "Android"]
 facts: ["Apache-2.0", "No account, no cloud", "22 release targets"]
 links:
   github: "https://github.com/TheAlphaOnes/hop"
+  npm: "https://www.npmjs.com/package/hop-machines"
 install: "curl -fsSL https://raw.githubusercontent.com/TheAlphaOnes/hop/master/install.sh | sh"
 ---
 
@@ -23,7 +24,7 @@ Your agent stays where you already run it — Claude Code, Codex, or a harness o
 - **Pair once.** `hop add root@server` uses your SSH login once to install hop, pair the machines and ask what agents may do there. After that, the two computers connect with their own keys. No account and no cloud in between.
 - **Work outlives the connection.** Commands, agents and terminals run in sessions the machine keeps going. Close the lid or lose the network and hop reconnects where it left off, without losing a byte of output.
 - **The machine sets the trust.** Choose `full` on a server or container that exists for agents, `sandbox` on a machine with other things on it, `host` to approve commands outside the sandbox one at a time, or `read-only` to only look. Every request is checked on the machine, and every session is logged.
-- **Fits the tools you have.** One binary, an MCP server, an agent skill, a command line, a `hop://` git remote, remote processes over stdio for harnesses, and SDKs for TypeScript, Go and Rust.
+- **Fits the tools you have.** One binary, an MCP server, an agent skill, a command line, a `hop://` git remote, remote processes over stdio for harnesses, and SDKs for TypeScript, Go and Rust. The TypeScript SDK is on npm as `hop-machines`.
 
 <figure>
   <img src="/images/hop/architecture.svg" alt="Your computer runs the harness, agent and hop client. The client talks over SSH or TLS 1.3 to a gate on the machine. The gate starts a keeper per session, which runs a command inside a sandbox and reaches the model through a proxy." width="1200" height="660" loading="lazy">
@@ -79,4 +80,6 @@ hop is written in Go under the Apache-2.0 license. It uses the SSH server you al
 
 - **Source and docs**: [github.com/TheAlphaOnes/hop](https://github.com/TheAlphaOnes/hop)
 - **Install**: the script above, Homebrew, Scoop, the container image `ghcr.io/thealphaones/hop`, `go install`, or a release file for 22 systems
+- **TypeScript SDK**: [`hop-machines` on npm](https://www.npmjs.com/package/hop-machines)
 - **The argument behind it**: [Your Agent Needs a Machine, Not Another Cloud](/writing/your-agent-needs-a-machine)
+- **How it is built**: [Inside hop: A Gate, a Keeper, and a Protocol](/writing/inside-hop)
