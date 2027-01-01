@@ -1,5 +1,6 @@
 /**
- * Composition of the home "cabinet": where each product specimen floats.
+ * Composition of the home "cabinet" on wide screens: where each product
+ * specimen floats. Phones show one specimen at a time and ignore the slots.
  * Slots are assigned in product order, so the lead product (Fold) always
  * takes the largest, most central slot.
  *
@@ -29,6 +30,3 @@ export const FIELD_SLOTS: FieldSlot[] = [
   { x: 14, y: 68, size: 'clamp(110px, 10vw, 170px)', depth: 0.45, drift: 13, tag: 'right' },
   { x: 93, y: 45, size: 'clamp(100px, 9vw, 150px)', depth: 0.6, drift: 14, tag: 'left' },
 ]
-
-/** Where the moon-glow rests when nothing is hovered. */
-export const FIELD_IDLE_GLOW = { x: 34, y: 48 } as const

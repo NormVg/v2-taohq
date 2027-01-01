@@ -5,20 +5,31 @@
  * Pointer tracking writes CSS variables straight to the DOM inside a rAF
  * (no Vue reactivity per frame): --px/--py drive parallax on every
  * specimen, and the corner readout shows live cursor coordinates.
- * Hovering a specimen pulls the lavender moon-glow over to it.
+ * Examining a specimen (hover or focus) pulls the lavender moon-glow over to it.
+ *
+ * Phones pin that one screen and show one specimen at a time. Scrolling walks
+ * a tall, invisible list of product links behind it; each step develops
+ * the next piece (coarse → fine, as on hover), and the plate below describes it.
  */
-import { FIELD_IDLE_GLOW, FIELD_SLOTS, type FieldSlot } from '~/constants/field'
+import { FIELD_SLOTS } from '~/constants/field'
 import { SITE } from '~/constants/site'
 import type { Product } from '~/utils/product'
 
 const props = defineProps<{ products: Product[] }>()
 
+const list = ref<HTMLElement | null>(null)
 const field = ref<HTMLElement | null>(null)
 const readout = ref<HTMLElement | null>(null)
 
 const specimens = computed(() =>
   props.products.slice(0, FIELD_SLOTS.length).map((product, i) => ({ product, slot: FIELD_SLOTS[i]! })),
 )
+
+const examinedPath = ref<string | null>(null)
+
+const { active, goTo } = useScrollPages(list)
+const centred = computed(() => specimens.value[active.value])
+const names = computed(() => specimens.value.map(({ product }) => product.title))
 
 let frame = 0
 let pointer = { x: 0.5, y: 0.5 }
@@ -41,26 +52,69 @@ function onPointerMove(event: PointerEvent) {
   frame = requestAnimationFrame(paint)
 }
 
-function setGlow(x: number, y: number, strength: number) {
+/** Measured rather than read from the slot, so the glow lands right in every layout. */
+function moveGlowTo(specimen: HTMLElement) {
   const el = field.value
   if (!el) return
-  el.style.setProperty('--glow-x', `${x}%`)
-  el.style.setProperty('--glow-y', `${y}%`)
-  el.style.setProperty('--glow-a', String(strength))
+  const room = el.getBoundingClientRect()
+  const piece = specimen.getBoundingClientRect()
+  el.style.setProperty('--glow-x', `${((piece.left + piece.width / 2 - room.left) / room.width) * 100}%`)
+  el.style.setProperty('--glow-y', `${((piece.top + piece.height / 2 - room.top) / room.height) * 100}%`)
 }
 
-const onSpecimenFocus = (slot: FieldSlot) => setGlow(slot.x, slot.y, 0.3)
-const onSpecimenBlur = () => setGlow(FIELD_IDLE_GLOW.x, FIELD_IDLE_GLOW.y, 0.14)
+function examine(path: string, specimen: HTMLElement) {
+  examinedPath.value = path
+  moveGlowTo(specimen)
+}
+
+/** Without inline values the glow drifts back to where the stylesheet rests it. */
+function release() {
+  examinedPath.value = null
+  field.value?.style.removeProperty('--glow-x')
+  field.value?.style.removeProperty('--glow-y')
+}
 
 onBeforeUnmount(() => cancelAnimationFrame(frame))
 </script>
 
 <template>
-  <section ref="field" v-reveal class="field" aria-labelledby="field-title" @pointermove="onPointerMove">
-    <div class="field__glow" aria-hidden="true" />
-    <div class="field__grain" aria-hidden="true" />
+  <section
+    ref="field"
+    v-reveal
+    class="field"
+    :class="{ 'field--examining': examinedPath, 'field--moved': active > 0 }"
+    aria-labelledby="field-title"
+    @pointermove="onPointerMove"
+  >
+    <div class="field__screen">
+      <div class="field__glow" aria-hidden="true" />
+      <div class="field__grain" aria-hidden="true" />
 
-    <ul class="field__specimens" role="list" aria-label="Products">
+      <div class="field__caption" data-reveal="rise" style="--reveal-delay: 900ms">
+        <h1 id="field-title" class="field__title">
+          <span class="field__brand">{{ SITE.name }}</span> <span class="field__script">{{ SITE.tagline }}</span>
+        </h1>
+        <p class="field__sub">Independent software · {{ String(specimens.length).padStart(2, '0') }} products</p>
+      </div>
+
+      <span class="field__cue" data-reveal="fade" style="--reveal-delay: 1400ms" aria-hidden="true">Scroll ↓</span>
+
+      <SpecimenStage
+        v-if="centred"
+        class="field__stage"
+        :product="centred.product"
+        :active="active"
+        :names="names"
+        @select="goTo"
+      />
+
+      <div class="field__meta" data-reveal="fade" style="--reveal-delay: 1100ms" aria-hidden="true">
+        <span class="field__hint">Hover a specimen to examine</span>
+        <span ref="readout" class="field__readout">X 0.50 · Y 0.50</span>
+      </div>
+    </div>
+
+    <ul ref="list" class="field__specimens" role="list" aria-label="Products">
       <Specimen
         v-for="({ product, slot }, i) in specimens"
         :key="product.path"
@@ -68,24 +122,11 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
         :slot="slot"
         :index="i + 1"
         :total="specimens.length"
-        @focus="onSpecimenFocus"
-        @blur="onSpecimenBlur"
+        :examined="product.path === examinedPath"
+        @examine="examine(product.path, $event)"
+        @release="release"
       />
     </ul>
-
-    <div class="field__caption" data-reveal="rise" style="--reveal-delay: 900ms">
-      <h1 id="field-title" class="field__title">
-        {{ SITE.name }} <span class="field__script">{{ SITE.tagline }}</span>
-      </h1>
-      <p class="field__sub">Independent software · {{ String(specimens.length).padStart(2, '0') }} products</p>
-    </div>
-
-    <span class="field__cue" data-reveal="fade" style="--reveal-delay: 1400ms" aria-hidden="true">Scroll ↓</span>
-
-    <div class="field__meta" data-reveal="fade" style="--reveal-delay: 1100ms" aria-hidden="true">
-      <span class="field__hint">Hover a specimen to examine</span>
-      <span ref="readout" class="field__readout">X 0.50 · Y 0.50</span>
-    </div>
   </section>
 </template>
 
@@ -100,11 +141,23 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   min-height: 640px;
   overflow: hidden;
   isolation: isolate;
+  --glow-x: 34%;
+  --glow-y: 48%;
+  --glow-a: 0.14;
   background: var(--ink-900);
   transition:
     --glow-x 1200ms var(--ease-out),
     --glow-y 1200ms var(--ease-out),
     --glow-a 700ms var(--ease-out);
+}
+
+.field--examining {
+  --glow-a: 0.3;
+}
+
+/* Wide screens lay everything out on the field itself; phones pin this as one screen. */
+.field__screen {
+  display: contents;
 }
 
 .field__glow {
@@ -133,8 +186,10 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
 }
 
 /* Others recede while one is examined. */
-.field__specimens:has(:is(a:hover, a:focus-visible)) > :not(:has(:is(a:hover, a:focus-visible))) {
-  opacity: 0.22;
+@media (min-width: 768px) {
+  .field--examining .field__specimens > :not(.specimen--examined) {
+    opacity: 0.22;
+  }
 }
 
 .field__caption,
@@ -166,7 +221,8 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   margin-top: var(--space-1);
   font-family: var(--font-accent);
   font-style: italic;
-  font-size: 1.875rem;
+  /* Stays on one line down to 320px. */
+  font-size: clamp(1.5rem, 7.7vw, 1.875rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
@@ -176,6 +232,10 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
 
 .field__sub {
   margin-top: var(--space-2);
+}
+
+.field__stage {
+  display: none;
 }
 
 .field__meta {
@@ -214,42 +274,83 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
 }
 
 @media (hover: none) {
-  .field__hint,
-  .field__readout {
+  .field__meta {
     display: none;
   }
 }
 
-/* Phones: the cabinet becomes a scroll of specimens in a loose zig-zag. */
+/*
+ * Phones: a pinned screen, top to bottom: tagline, one specimen, its plate, the
+ * pager. The list behind it is what scrolls, one stretch per product.
+ */
 @media (max-width: 767px) {
   .field {
+    --screen-h: max(100svh, 520px);
+    --plate-h: 8.5rem;
     height: auto;
-    min-height: 100dvh;
-    padding: 112px var(--gutter) var(--space-12);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-12);
+    min-height: 0;
+    overflow: clip;
   }
 
-  .field__specimens {
-    position: static;
+  .field__screen {
+    position: sticky;
+    top: 0;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    height: var(--screen-h);
+    margin-bottom: calc(var(--screen-h) * -1);
+    padding-block: calc(var(--header-h) + var(--space-3)) var(--space-3);
+    pointer-events: none;
   }
 
-  .field__specimens > :nth-child(even) {
-    align-self: flex-end;
+  .field__glow {
+    --glow-x: 50%;
+    --glow-y: 42%;
+    --glow-a: 0.24;
+  }
+
+  .field__meta,
+  .field__sub {
+    display: none;
   }
 
   .field__caption {
     position: static;
-    order: -1;
+    max-width: none;
+    padding-inline: var(--gutter);
   }
 
-  .field__meta,
+  /* The header's wordmark already says it. */
+  .field__brand {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .field__stage {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
   .field__cue {
-    display: none;
+    bottom: calc(var(--plate-h) + 44px + var(--space-6));
+    transition: opacity var(--dur-exit) var(--ease-in);
+  }
+
+  .field--moved .field__cue {
+    opacity: 0;
+  }
+
+  /* The pinned screen shows the art; these stills only carry the links. */
+  .field__specimens :deep(.specimen__drift) {
+    visibility: hidden;
+  }
+
+  /* Half a screen at each end, so every product gets the same stretch of scroll. */
+  .field__specimens {
+    position: static;
+    padding-block: calc(var(--screen-h) / 2);
   }
 }
 </style>
