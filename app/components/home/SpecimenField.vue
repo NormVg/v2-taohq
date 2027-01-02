@@ -7,29 +7,28 @@
  * specimen, and the corner readout shows live cursor coordinates.
  * Examining a specimen (hover or focus) pulls the lavender moon-glow over to it.
  *
- * Phones pin that one screen and show one specimen at a time. Scrolling walks
- * a tall, invisible list of product links behind it; each step develops
- * the next piece (coarse → fine, as on hover), and the plate below describes it.
+ * Wide screens only; phones get SpecimenOrbit instead.
  */
-import { FIELD_SLOTS } from '~/constants/field'
+import { FIELD_SLOTS, LIST_ORDER } from '~/constants/field'
 import { SITE } from '~/constants/site'
 import type { Product } from '~/utils/product'
 
 const props = defineProps<{ products: Product[] }>()
 
-const list = ref<HTMLElement | null>(null)
 const field = ref<HTMLElement | null>(null)
 const readout = ref<HTMLElement | null>(null)
 
-const specimens = computed(() =>
-  props.products.slice(0, FIELD_SLOTS.length).map((product, i) => ({ product, slot: FIELD_SLOTS[i]! })),
-)
+/** Slots and numbers follow product order; the list itself follows LIST_ORDER. */
+const specimens = computed(() => {
+  const rank = new Map<string, number>(LIST_ORDER.map((slug, i) => [slug, i]))
+  const rankOf = (product: Product) => rank.get(product.slug) ?? LIST_ORDER.length
+  return props.products
+    .slice(0, FIELD_SLOTS.length)
+    .map((product, i) => ({ product, slot: FIELD_SLOTS[i]!, index: i + 1 }))
+    .sort((a, b) => rankOf(a.product) - rankOf(b.product))
+})
 
 const examinedPath = ref<string | null>(null)
-
-const { active, goTo } = useScrollPages(list)
-const centred = computed(() => specimens.value[active.value])
-const names = computed(() => specimens.value.map(({ product }) => product.title))
 
 let frame = 0
 let pointer = { x: 0.5, y: 0.5 }
@@ -82,45 +81,34 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
     ref="field"
     v-reveal
     class="field"
-    :class="{ 'field--examining': examinedPath, 'field--moved': active > 0 }"
+    :class="{ 'field--examining': examinedPath }"
     aria-labelledby="field-title"
     @pointermove="onPointerMove"
   >
-    <div class="field__screen">
-      <div class="field__glow" aria-hidden="true" />
-      <div class="field__grain" aria-hidden="true" />
+    <div class="field__glow" aria-hidden="true" />
+    <div class="field__grain" aria-hidden="true" />
 
-      <div class="field__caption" data-reveal="rise" style="--reveal-delay: 900ms">
-        <h1 id="field-title" class="field__title">
-          <span class="field__brand">{{ SITE.name }}</span> <span class="field__script">{{ SITE.tagline }}</span>
-        </h1>
-        <p class="field__sub">Independent software · {{ String(specimens.length).padStart(2, '0') }} products</p>
-      </div>
-
-      <span class="field__cue" data-reveal="fade" style="--reveal-delay: 1400ms" aria-hidden="true">Scroll ↓</span>
-
-      <SpecimenStage
-        v-if="centred"
-        class="field__stage"
-        :product="centred.product"
-        :active="active"
-        :names="names"
-        @select="goTo"
-      />
-
-      <div class="field__meta" data-reveal="fade" style="--reveal-delay: 1100ms" aria-hidden="true">
-        <span class="field__hint">Hover a specimen to examine</span>
-        <span ref="readout" class="field__readout">X 0.50 · Y 0.50</span>
-      </div>
+    <div class="field__caption" data-reveal="rise" style="--reveal-delay: 900ms">
+      <h1 id="field-title" class="field__title">
+        <span class="field__brand">{{ SITE.name }}</span> <span class="field__script">{{ SITE.tagline }}</span>
+      </h1>
+      <p class="field__sub">Independent software · {{ String(specimens.length).padStart(2, '0') }} products</p>
     </div>
 
-    <ul ref="list" class="field__specimens" role="list" aria-label="Products">
+    <span class="field__cue" data-reveal="fade" style="--reveal-delay: 1400ms" aria-hidden="true">Scroll ↓</span>
+
+    <div class="field__meta" data-reveal="fade" style="--reveal-delay: 1100ms" aria-hidden="true">
+      <span class="field__hint">Hover a specimen to examine</span>
+      <span ref="readout" class="field__readout">X 0.50 · Y 0.50</span>
+    </div>
+
+    <ul class="field__specimens" role="list" aria-label="Products">
       <Specimen
-        v-for="({ product, slot }, i) in specimens"
+        v-for="{ product, slot, index } in specimens"
         :key="product.path"
         :product="product"
         :slot="slot"
-        :index="i + 1"
+        :index="index"
         :total="specimens.length"
         :examined="product.path === examinedPath"
         @examine="examine(product.path, $event)"
@@ -153,11 +141,6 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
 
 .field--examining {
   --glow-a: 0.3;
-}
-
-/* Wide screens lay everything out on the field itself; phones pin this as one screen. */
-.field__screen {
-  display: contents;
 }
 
 .field__glow {
@@ -234,10 +217,6 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   margin-top: var(--space-2);
 }
 
-.field__stage {
-  display: none;
-}
-
 .field__meta {
   right: var(--gutter);
   display: flex;
@@ -279,78 +258,10 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
   }
 }
 
-/*
- * Phones: a pinned screen, top to bottom: tagline, one specimen, its plate, the
- * pager. The list behind it is what scrolls, one stretch per product.
- */
+/* Phones use SpecimenOrbit instead. */
 @media (max-width: 767px) {
   .field {
-    --screen-h: max(100svh, 520px);
-    --plate-h: 8.5rem;
-    height: auto;
-    min-height: 0;
-    overflow: clip;
-  }
-
-  .field__screen {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    height: var(--screen-h);
-    margin-bottom: calc(var(--screen-h) * -1);
-    padding-block: calc(var(--header-h) + var(--space-3)) var(--space-3);
-    pointer-events: none;
-  }
-
-  .field__glow {
-    --glow-x: 50%;
-    --glow-y: 42%;
-    --glow-a: 0.24;
-  }
-
-  .field__meta,
-  .field__sub {
     display: none;
-  }
-
-  .field__caption {
-    position: static;
-    max-width: none;
-    padding-inline: var(--gutter);
-  }
-
-  /* The header's wordmark already says it. */
-  .field__brand {
-    position: absolute;
-    clip-path: inset(50%);
-  }
-
-  .field__stage {
-    display: flex;
-    flex: 1;
-    min-height: 0;
-  }
-
-  .field__cue {
-    bottom: calc(var(--plate-h) + 44px + var(--space-6));
-    transition: opacity var(--dur-exit) var(--ease-in);
-  }
-
-  .field--moved .field__cue {
-    opacity: 0;
-  }
-
-  /* The pinned screen shows the art; these stills only carry the links. */
-  .field__specimens :deep(.specimen__drift) {
-    visibility: hidden;
-  }
-
-  /* Half a screen at each end, so every product gets the same stretch of scroll. */
-  .field__specimens {
-    position: static;
-    padding-block: calc(var(--screen-h) / 2);
   }
 }
 </style>

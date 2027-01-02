@@ -10,6 +10,8 @@ export type IconName =
   | 'check'
   | 'github'
   | 'x'
+  | 'orbit'
+  | 'grid'
 
 /** One label / value pair in components/editorial/MetaList.vue. */
 export interface MetaItem {

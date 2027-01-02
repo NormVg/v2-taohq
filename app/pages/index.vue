@@ -16,7 +16,10 @@ usePageSeo({
   <AppContainer v-if="error" class="home-error">
     <LoadError what="our products" @retry="refresh()" />
   </AppContainer>
-  <SpecimenField v-else :products="products" />
+  <template v-else>
+    <SpecimenField :products="products" />
+    <SpecimenOrbit :products="products" />
+  </template>
 </template>
 
 <style scoped>

@@ -3,23 +3,25 @@
 /**
  * Dithered artworks available under /art/<name>/<step>.png.
  * `floor` is where the drawing visibly ends, 0..1 down its height.
+ * `focus` is the square to show at thumbnail size: its centre, and its side as a share of the width.
  */
 export const ART_MANIFEST = {
-  'fold': { width: 149, height: 267, floor: 0.98 },
-  'bottles': { width: 158, height: 267, floor: 0.71 },
-  'opendraw': { width: 267, height: 267, floor: 0.85 },
-  'bubbles-space': { width: 201, height: 267, floor: 0.98 },
-  'bubbles-mail': { width: 211, height: 267, floor: 0.95 },
-  'web-have-sounds': { width: 178, height: 267, floor: 0.78 },
-  'farmland': { width: 200, height: 267, floor: 0.93 },
-  'hop': { width: 213, height: 267, floor: 0.76 },
-  'kraken': { width: 213, height: 267, floor: 0.7 },
-  'studio-interface': { width: 150, height: 267, floor: 0.99 },
-  'studio-systems': { width: 150, height: 267, floor: 0.99 },
-  'studio-identity': { width: 267, height: 267, floor: 1 },
-  'team-vishnu': { width: 200, height: 200, floor: 0.99 },
-  'not-found': { width: 221, height: 267, floor: 0.95 },
-  'cat': { width: 165, height: 202, floor: 0.99 },
+  'fold': { width: 149, height: 267, floor: 0.98, focus: { x: 0.52, y: 0.44, size: 0.8 } },
+  'bottles': { width: 158, height: 267, floor: 0.71, focus: { x: 0.5, y: 0.455, size: 0.8 } },
+  'opendraw': { width: 267, height: 267, floor: 0.85, focus: { x: 0.5, y: 0.46, size: 0.83 } },
+  'bubbles-space': { width: 201, height: 267, floor: 0.98, focus: { x: 0.5, y: 0.5, size: 1 } },
+  'bubbles-mail': { width: 211, height: 267, floor: 0.95, focus: { x: 0.5, y: 0.5, size: 1 } },
+  'web-have-sounds': { width: 178, height: 267, floor: 0.78, focus: { x: 0.54, y: 0.48, size: 0.94 } },
+  'farmland': { width: 200, height: 267, floor: 0.93, focus: { x: 0.5, y: 0.49, size: 1.18 } },
+  'hop': { width: 213, height: 267, floor: 0.76, focus: { x: 0.47, y: 0.44, size: 0.94 } },
+  'kraken': { width: 213, height: 267, floor: 0.7, focus: { x: 0.5, y: 0.495, size: 0.82 } },
+  'moon': { width: 220, height: 220, floor: 0.96, focus: { x: 0.5, y: 0.5, size: 1 } },
+  'studio-interface': { width: 150, height: 267, floor: 0.99, focus: { x: 0.5, y: 0.5, size: 1 } },
+  'studio-systems': { width: 150, height: 267, floor: 0.99, focus: { x: 0.5, y: 0.5, size: 1 } },
+  'studio-identity': { width: 267, height: 267, floor: 1, focus: { x: 0.5, y: 0.5, size: 1 } },
+  'team-vishnu': { width: 200, height: 200, floor: 0.99, focus: { x: 0.5, y: 0.5, size: 1 } },
+  'not-found': { width: 221, height: 267, floor: 0.95, focus: { x: 0.5, y: 0.5, size: 1 } },
+  'cat': { width: 165, height: 202, floor: 0.99, focus: { x: 0.5, y: 0.5, size: 1 } },
 } as const
 
 export type ArtName = keyof typeof ART_MANIFEST

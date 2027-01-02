@@ -48,7 +48,16 @@ const upscaled = ref(true)
 const size = computed(() => ART_MANIFEST[props.name])
 const frames = computed(() => Array.from({ length: ART_STEPS }, (_, step) => `/art/${props.name}/${step}.png`))
 const finalFrame = computed(() => frames.value[ART_STEPS - 1]!)
-const aspectRatio = computed(() => props.aspect ?? `${size.value.width} / ${size.value.height}`)
+const frameStyle = computed(() => {
+  const { width, height, focus } = size.value
+  return {
+    '--art-ratio': `${width} / ${height}`,
+    '--art-aspect': props.aspect ?? `${width} / ${height}`,
+    '--focus-x': focus.x,
+    '--focus-y': focus.y,
+    '--focus-size': focus.size,
+  }
+})
 
 let observer: IntersectionObserver | null = null
 let resizeObserver: ResizeObserver | null = null
@@ -82,9 +91,10 @@ async function develop() {
 defineExpose({ develop })
 
 onMounted(() => {
-  resizeObserver = new ResizeObserver(([entry]) => {
-    if (!entry) return
-    const drawn = entry.contentRect.width * window.devicePixelRatio
+  resizeObserver = new ResizeObserver(() => {
+    if (!img.value) return
+    // The image, not its frame: a crop draws it larger than the frame.
+    const drawn = img.value.clientWidth * window.devicePixelRatio
     upscaled.value = drawn >= size.value.width * 2
   })
   resizeObserver.observe(root.value!)
@@ -116,7 +126,7 @@ onBeforeUnmount(() => {
     class="art"
     :class="[`art--${fit}`, { 'art--smooth': !upscaled }]"
     :data-shown="shown || undefined"
-    :style="{ aspectRatio }"
+    :style="frameStyle"
   >
     <img
       ref="img"
@@ -136,6 +146,7 @@ onBeforeUnmount(() => {
 .art {
   position: relative;
   width: 100%;
+  aspect-ratio: var(--art-aspect);
   overflow: hidden;
   contain: layout paint;
 }

@@ -93,19 +93,18 @@ const menuButton = ref<HTMLButtonElement | null>(null)
   color: var(--text-primary);
 }
 
-/* Desktop: logo · links · contact on a 3 / 7 / 2 grid. */
+/* Desktop: logo left, links centred on the page, contact right. */
 @media (min-width: 900px) {
   .header__row {
     display: grid;
-    grid-template-columns: 3fr 7fr 2fr;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: var(--space-8);
   }
 
-
   .header__nav {
     display: block;
-    margin-left: calc(var(--space-3) * -1);
+    justify-self: center;
   }
 
   .header__contact {

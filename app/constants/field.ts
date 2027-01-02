@@ -1,7 +1,7 @@
 /**
  * Composition of the home "cabinet" on wide screens: where each product
- * specimen floats. Phones show one specimen at a time and ignore the slots.
- * Slots are assigned in product order, so the lead product (Fold) always
+ * specimen floats. Phones list them in order and ignore the slots.
+ * Slots are assigned in product order, so the lead product (KrakenCode) always
  * takes the largest, most central slot.
  *
  * x / y   centre of the specimen, in % of the field
@@ -19,6 +19,20 @@ export interface FieldSlot {
   drift: number
   tag: 'left' | 'right'
 }
+
+/**
+ * Order of the product list, by slug: top to bottom on phones, and the tab
+ * order everywhere. Where a piece floats on wide screens comes from its slot.
+ */
+export const LIST_ORDER = [
+  'kraken',
+  'hop',
+  'opendraw',
+  'fold',
+  'web-have-sounds',
+  'farmland',
+  'bottles',
+] as const
 
 export const FIELD_SLOTS: FieldSlot[] = [
   { x: 34, y: 52, size: 'clamp(240px, 27vw, 440px)', depth: 1, drift: 9, tag: 'right' },

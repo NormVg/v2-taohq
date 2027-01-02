@@ -21,11 +21,11 @@ import { PRIMARY_NAV } from '~/constants/site'
 }
 
 .nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
   min-height: 40px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
   font-size: var(--text-ui);
   letter-spacing: var(--tracking-ui);
   text-transform: uppercase;
@@ -33,9 +33,12 @@ import { PRIMARY_NAV } from '~/constants/site'
   transition: color var(--dur-hover) var(--ease-out);
 }
 
-/* Square marker: grows in for the active page, peeks in on hover. */
+/* Square marker: grows in for the active page, peeks in on hover.
+   Sits in the padding, so it never pushes the labels off centre. */
 .nav__link::before {
   content: '';
+  position: absolute;
+  left: var(--space-1);
   width: 5px;
   height: 5px;
   background: var(--accent);
